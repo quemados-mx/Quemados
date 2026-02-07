@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUEMADOS</title>
+
+<style>
+/* RESET + BASE */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #222;
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+}
+
+header a {
+  color: #1da1f2;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* STORIES */
+.stories {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid #222;
+}
+
+.story {
+  min-width: 70px;
+  text-align: center;
+}
+
+.story img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid #e63946;
+  object-fit: cover;
+}
+
+/* FEED */
+.feed {
+  max-width: 500px;
+  margin: auto;
+}
+
+.post {
+  border-bottom: 1px solid #222;
+}
+
+.post img {
+  width: 100%;
+  display: block;
+}
+
+.post-info {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.fecha {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 4px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #222;
+}
+
+.ig-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff0000;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.ig-link svg {
+  display: block;
+}
+header h1 {
+  color: #ff0000; /* rojo estilo alerta */
+  font-weight: 600;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>QUEMADOS</h1>
+
+  <a
+    href="https://www.instagram.com/quemados.oax_2026?igsh=a2d3Mml6dnowMXpo"
+    target="_blank"
+    class="ig-link"
+  >
+    <!-- LOGO INSTAGRAM (SVG) -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37a4 4 0 1 1-2.73-3.82"></path>
+      <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+    </svg>
+    <span>Instagram</span>
+  </a>
+</header>
+
+<div class="stories" id="stories"></div>
+<div class="feed" id="feed"></div>
+
+<script>
+/*
+=====================================
+ AQUI EDITAS TODO (ADMIN = GITHUB)
+=====================================
+*/
+
+const posts = [
+  // POSTS (feed)
+  {
+    tipo: "post",
+    img: "IMAGES/UNIQUAS.webp",
+    texto: "JAJAJAJA NO MAMES",
+    fecha: null
+  },
+  {
+    tipo: "post",
+    img: "IMAGES/JUAN.webp",
+    texto: "Tenemos un romántico señores 😂😂😂",
+    fecha: null
+  },
+  {
+    tipo: "post",
+    img: "IMAGES/SAM.webp",
+    texto: "Y en otra sección de Amiga Date Cuenta 🧐",
+    fecha: null
+  },
+    {
+    tipo: "post",
+    img: "IMAGES/GEMELAS.webp",
+    texto: "Tan Pick-Me como siempre 🙄",
+    fecha: null
+  },
+     {
+    tipo: "post",
+    img: "IMAGES/MAYTE.webp",
+    texto: "Aqui les pregunto , ¿Qué hubieran echo ustedes😂? ",
+    fecha: null
+  },
+       {
+    tipo: "post",
+    img: "IMAGES/ALAN.webp",
+    texto: "Y nadie le hará caso 😂😂😂 ",
+    fecha: null
+  },
+];
+
+/*
+=====================================
+ RENDER
+=====================================
+*/
+
+const stories = document.getElementById("stories");
+const feed = document.getElementById("feed");
+
+posts.forEach(post => {
+  const fecha = post.fecha || new Date().toLocaleDateString("es-MX");
+
+  if (post.tipo === "story") {
+    const s = document.createElement("div");
+    s.className = "story";
+    s.innerHTML = `<img src="${post.img}">`;
+    stories.appendChild(s);
+  }
+
+  if (post.tipo === "post") {
+    const p = document.createElement("div");
+    p.className = "post";
+    p.innerHTML = `
+      <img src="${post.img}">
+      <div class="post-info">
+        <div>${post.texto || ""}</div>
+        <div class="fecha">${fecha}</div>
+      </div>
+    `;
+    feed.appendChild(p);
+  }
+});
+</script>
+
+</body>
+</html>
